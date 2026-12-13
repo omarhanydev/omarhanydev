@@ -1,6 +1,8 @@
 import { Button, Stack, OverlayTrigger, Tooltip } from 'react-bootstrap';
 import { FaLinkedinIn, FaGithub, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 import { AttentionSeeker } from "react-awesome-reveal";
+import { profile } from '../../content';
+import { FaMapMarkerAlt } from 'react-icons/fa';
 import './SideProfile.scss'
 
 function SideProfile() {
@@ -8,8 +10,9 @@ function SideProfile() {
         <div className="side-profile">
             <img src="/img/me.png" alt="Omar Hany" />
             <h1 className='d-flex'>I'm Omar Hany <AttentionSeeker effect='heartBeat'>👋</AttentionSeeker></h1>
-            <h2>Front-end Developer</h2>
-            <h3>I like to craft solid and scalable frontend products with great user experiences.</h3>
+            <h2>{profile.title}</h2>
+            <h3>{profile.tagline}</h3>
+            <p className='location'><FaMapMarkerAlt /> {profile.location}</p>
             <Stack direction="horizontal" gap={2} className='social-links'>
                 <OverlayTrigger
                     overlay={(props) => (
@@ -60,4 +63,4 @@ function SideProfile() {
     </>
 }
 
-export default SideProfile;
+export default SideProfile;
