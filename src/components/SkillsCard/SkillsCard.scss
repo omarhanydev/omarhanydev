@@ -7,3 +7,15 @@
         --bs-dark-rgb: 100, 100, 100;
     }
 }
+.skills-card {
+    .skills-group {
+        border-bottom: 1px solid #F0E9E2;
+        [data-bs-theme="dark"] & {
+            border-color: #4d555e;
+        }
+    }
+    .badge {
+        font-size: 13px;
+        font-weight: 500;
+    }
+}

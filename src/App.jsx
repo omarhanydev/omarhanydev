@@ -8,13 +8,17 @@ import CardChip from "./components/CardChip/CardChip"
 import { SiUdacity } from "react-icons/si";
 import SkillsCard from "./components/SkillsCard/SkillsCard"
 import WorkCard from "./components/WorkCard/WorkCard"
+import Highlights from "./components/Highlights/Highlights"
 import { Fade, Slide } from "react-awesome-reveal";
 import './App.scss'
-import { FaGithub, FaGlobe } from "react-icons/fa"
+import { FaGithub, FaGlobe, FaBriefcase, FaLanguage } from "react-icons/fa"
+import { experience, products, works, certificates } from "./content"
+
+const certificateIcon = { udacity: <SiUdacity />, language: <FaLanguage /> };
 
 function App() {
   const worksRef = useRef(null);
-  const isMobile = window.innerWidth > 768 ? false : true;
+  const isMobile = window.innerWidth <= 768;
 
   return (
     <>
@@ -30,73 +34,63 @@ function App() {
             <div className="content-wrapper">
               <Hero worksRef={worksRef} isMobile={isMobile} />
               <Slide direction="up" duration={200} triggerOnce={true}>
-                <Fade direction="up" delay={isMobile ? 0 : 3000} duration={isMobile ? 1000 : 2000} triggerOnce={true}>
+                <Fade direction="up" delay={isMobile ? 0 : 1800} duration={isMobile ? 1000 : 1500} triggerOnce={true}>
                   <article>
                     <hr />
-                    <Section title='Working Experience'>
+                    <Section title='Highlights'>
+                      <Highlights />
+                    </Section>
+                    <hr />
+                    <Section title='Experience'>
                       <Stack direction="vertical" gap={2}>
-                        <CardChip icon={<img src='/img/work-experience/izam.jpeg' alt='Izam inc.' />} title='Senior Front-end Developer' subtitle='Izam inc.' meta='2019 - Present' />
-                        <CardChip icon={<img src='/img/work-experience/xdev.svg' alt='XDev' />} title='Front-end Developer' subtitle='XDev' meta='2016 - 2019' />
+                        {experience.map((job) => (
+                          <CardChip
+                            key={job.title + job.dates}
+                            icon={job.logo ? <img src={job.logo} alt={job.company} /> : <FaBriefcase />}
+                            title={job.title}
+                            subtitle={job.company}
+                            meta={job.dates}
+                          />
+                        ))}
                       </Stack>
                     </Section>
                     <hr />
-                    <Section title='Certificates'>
-                      <Stack direction="vertical" gap={2}>
-                        <CardChip icon={<SiUdacity />} title='React Developer Nanodegree' subtitle='React.js, Redux and React Native' meta='Udacity' url='https://www.udacity.com/certificate/e/7ab90620-550e-11eb-a8e3-df4ce7a173ff' />
-                      </Stack>
+                    <Section title='Selected Work' ref={worksRef}>
+                      <h6 className="works-subtitle">Products I build and lead</h6>
+                      <div className="row g-2 pb-4">
+                        {products.map((p) => (
+                          <div className="col-lg-6" key={p.name + p.subtitle}>
+                            <CardChip icon={<FaGlobe />} title={p.name} subtitle={p.subtitle} url={p.url} />
+                          </div>
+                        ))}
+                      </div>
+                      <h6 className="works-subtitle">Projects</h6>
+                      <div className="row g-3 pb-4">
+                        {works.map((w) => (
+                          <div className="col-md-6" key={w.name}>
+                            <WorkCard
+                              thumbnail={<img src={w.image} alt={w.name} loading="lazy" />}
+                              name={w.name}
+                              description={w.description}
+                              tags={w.tags}
+                              url={w.url}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                      <CardChip icon={<FaGithub />} title='39 archived client projects' subtitle='WordPress, WooCommerce, OpenCart, Vue.js' url='https://github.com/omarhanydev/archived-projects/' />
                     </Section>
                     <hr />
                     <Section title='Skills'>
                       <SkillsCard />
                     </Section>
                     <hr />
-                    <Section title='Works' ref={worksRef}>
-                      <h6 className="mb-3"><strong>Product Modules and Landing Pages:</strong></h6>
-                      <div className="pb-4">
-                        <div className="row g-2">
-                          <div className="col-lg-6">
-                            <CardChip icon={<FaGlobe />} title='Daftra' subtitle='Cloud ERP System' url='https://www.daftra.com/' />
-                          </div>
-                          <div className="col-lg-6">
-                            <CardChip icon={<FaGlobe />} title="Daftra's" subtitle='Knowledge Base' url='https://docs.daftra.com/en/' />
-                          </div>
-                          <div className="col-lg-6">
-                            <CardChip icon={<FaGlobe />} title='Enerpize' subtitle='Cloud ERP System' url='https://www.enerpize.com/' />
-                          </div>
-                          <div className="col-lg-6">
-                            <CardChip icon={<FaGlobe />} title='Tanqeeb' subtitle='Jobs search engine' url='https://www.tanqeeb.com/' />
-                          </div>
-                        </div>
-                      </div>
-                      <hr />
-                      <h6 className="mb-3 mt-5"><strong>Front-end Development:</strong></h6>
-                      <div className="pb-4">
-                        <Stack direction="vertical" gap={2}>
-                          <WorkCard thumbnail={<img src="/img/works/xdev.png" alt="XDev" />} name='XDev' description='A reliable technology partner for customized software solutions.' url='https://x-dev.tech/' />
-                          <WorkCard thumbnail={<img src="/img/works/go2globe.png" alt="Go2Globe" />} name='Go2Globe' description='Creative Marketing Solutions specialized in animations and illustrations.' url='https://go2globe.x-dev.tech/' />
-                          <WorkCard thumbnail={<img src="/img/works/tgdar.png" alt="TGDAR" />} name='TGDAR' description='Scheduling management software in Gulf region.' url='https://app.tgdar.co/' />
-                          <WorkCard thumbnail={<img src="/img/works/justpiece.png" alt="JustPiece" />} name='JustPiece' description='Largest Egyptian online shopping company specializing in displaying tools and spare parts related to industrial processes and maintenance.' url='https://justpiece.com/' />
-                          <WorkCard thumbnail={<img src="/img/works/c-reality.png" alt="C.Reality" />} name='C.Reality' description='Innovative and authentic furniture designs company.' url='https://c-reality-front-end.vercel.app/' />
-                        </Stack>
-                      </div>
-                      <hr />
-                      <h6 className="mb-3 mt-5"><strong>WordPress Development:</strong></h6>
-                      <div className="pb-4">
-                        <Stack direction="vertical" gap={2}>
-                          <WorkCard thumbnail={<img src="/img/works/collective-routes.png" alt="Collective Routes" />} name='Collective Routes' description='An enquiry-driven collective committed to researching existing approaches, experimenting with new practices, and producing grounded knowledge in social change.' url='https://www.collectiveroutes.org/' />
-                        </Stack>
-                      </div>
-                      <hr />
-                      <h6 className="mb-3 mt-5"><strong>Desktop Apps:</strong></h6>
-                      <div className="pb-4">
-                        <Stack direction="vertical" gap={2}>
-                          <WorkCard thumbnail={<img src="/img/works/safe-movie-player.png" alt="Safe Movie Player" />} name='Safe Movie Player' description='A family-friendly movie player which have the ability to skip any unwanted scenes in the movie.' url='https://omarhanydev.github.io/safe-movie-player/' />
-                        </Stack>
-                      </div>
-                      <hr />
-                      <div className="mb-3 mt-4 pb-4">
-                        <CardChip icon={<FaGithub />} title='Archived Projects' subtitle='' url='https://github.com/omarhanydev/archived-projects/' />
-                      </div>
+                    <Section title='Certificates'>
+                      <Stack direction="vertical" gap={2}>
+                        {certificates.map((c) => (
+                          <CardChip key={c.title} icon={certificateIcon[c.kind]} title={c.title} subtitle={c.subtitle} meta={c.meta} url={c.url} />
+                        ))}
+                      </Stack>
                     </Section>
                   </article>
                 </Fade>
