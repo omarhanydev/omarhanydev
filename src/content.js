@@ -20,9 +20,8 @@ export const heroLines = [
 
 export const stats = [
     { value: '10+', label: 'years in front-end' },
-    { value: '800K+', label: 'users on products I lead' },
-    { value: '11', label: 'engineers on my team' },
-    { value: '100K+', label: 'rows in one data grid' },
+    { value: '40+', label: 'client projects shipped' },
+    { value: '6', label: 'countries I have built for' },
 ];
 
 export const highlights = [
