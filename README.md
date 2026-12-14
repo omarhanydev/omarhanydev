@@ -32,4 +32,4 @@ I lead an 11-engineer front-end team building a cloud ERP used by 800K+ users ac
 | Project | Stack | What it is |
 | --- | --- | --- |
 | [Safe Movie Player](https://github.com/omarhanydev/safe-movie-player) | Electron | A family-friendly desktop player that skips flagged scenes from a skip file without re-encoding the video. Installers for Windows, macOS and Linux. |
-| [Archived projects](https://github.com/omarhanydev/archived-projects) | WordPress, WooCommerce, OpenCart, Vue.js | 39 client projects for clients in Egypt, KSA, Jordan, Qatar and Australia. |
+| [Archived projects](https://github.com/omarhanydev/archived-projects) | WordPress, WooCommerce, OpenCart, Vue.js | 40+ client projects for clients in Egypt, KSA, Jordan, Qatar and Australia. |
