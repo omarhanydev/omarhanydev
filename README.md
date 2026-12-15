@@ -4,8 +4,8 @@
 
 ### Front-end Technical Lead · React · Next.js · TypeScript
 
-I lead an 11-engineer front-end team building a cloud ERP used by 800K+ users across MENA.<br/>
-10+ years building SaaS products, design systems and data-heavy interfaces.
+I build scalable front-end products with great user experiences.<br/>
+10+ years building SaaS platforms, design systems and data-heavy interfaces.
 
 [LinkedIn](https://linkedin.com/in/omarhanydev) · [Email](mailto:omarhany.dev@gmail.com) · [Portfolio](http://omarhany.com/) · Giza, Egypt · Open to remote
 
